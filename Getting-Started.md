@@ -83,3 +83,23 @@ whereas the .skip instruction moves the "pointer" relative to the current positi
 short   numberOfUnusedBytes
 .skip numberOfUnusedBytes
 ```
+
+##Setting Default Options
+There are two instructions that can be specified in the .adf file that determine how subsequent instructions work.  The instructions can appear anywhere in the file, and will change the default option whenever the flow of execution passes through them.
+
+The .setorder instruction determines the endianness of the data. Valid values are LITTLE-ENDIAN and BIG-ENDIAN
+
+```text
+.setorder BIG-ENDIAN
+```
+
+The .setencoding instruction sets a default encoding for the file.  This encoding will be used for all string datatypes, *unless specified otherwise*. Valid values are UTF-8, UTF-16, UTF-16LE and US-ASCII
+
+```text
+.setencoding UTF-16
+string    aStringThatWillBeDecodedUsingUTF-16
+string(US-ASCII)   aStringThatWillBeDecodedUsingUSASCII
+string    anotherStringThatWillBeDecodedUsingUTF-16
+.setencoding UTF-8
+string   thisStringWillNowBeDecodedUsingUTF-8
+```
