@@ -1,4 +1,4 @@
-Spiff needs for you to have three things - a binary file to parse, a description of the file format, and some classes that will ultimately represent the contents of the file. 
+Spiff needs for you to have two things - a binary file to parse, and a description of the file format. The event dispatching mechanism in Spiff means that you can actually do whatever you want with the data (see TreeBuildingEventListener), but in most cases you'll probably also want some classes that will ultimately represent the contents of the file. 
 
 File formats are described in an .adf file (adf = Arbitrary Data Format).  The formal grammar of the file is described in AdfGrammar.  The .adf extension is a convention rather than a necessity.
 
@@ -37,15 +37,16 @@ int      bfOffBits
 Comments can be included in the file with the standard `//`. Multiline comments are not currently supported
 
 ##Strings
-Strings can be of two types, either fixed length or null terminated.  In addition, you can specify an encoding to be used to decode the string. If no encoding is specified, the platform default is used. The four available syntax options are:
+Strings can be of three types, either fixed length, null terminated, or literal.  A fixed length string will read as many bytes as you specify (either a literal number or an expression that can be evaluated), a null terminated string is read until the byte 0x00 is found, and a literal expects to read the literal string you specify, and will throw an exception if it finds anything else.
+
+The syntax for these is
 ```text
-string    nullTerminatedWithDefaultEncoding
-string(10)    stringThatIs10BytesLongWithDefaultEncoding
-string(US-ASCII)    usAsciiStringThatIsNullTerminated
-string(10, UTF-16)   utf16StringThatIsNullTerminated
+string  aNullTerminatedString
+string(10)  aFixedLengthString
+string('expected') literalString
 ```
 
-Encodings can currently be one of UTF-8, UTF-16, UTF-16LE or US-ASCII.  See also SettingDefaultOptions
+Each of these can optionally take a second parameter (or single parameter for null terminated strings) giving an expected encoding for the string. Encodings can currently be one of UTF-8, UTF-16, UTF-16LE or US-ASCII.  See also SettingDefaultOptions
 
 ##Flow of execution
 Most binary file formats also require some sort of logic.  Spiff allows you to specify conditions and other instructions in amongst the datatypes to control the flow of execution.  Instructions in adf files always start with a period ('.'). Blocks (such as conditionals or loops) are surrounded with curly braces ('{}'). Remember though that the "flow of execution" describes simply the order in which instructions are executed - the byte position of the "pointer" in the file only moves forward, unless you use a .jump or .skip to move it backwards (although why you'd want to parse the same data twice is up to you...)
