@@ -34,7 +34,7 @@ int      bfOffBits
 ```
 
 ##Comments
-Comments can be included in the file with the standard `//`. Multiline comments are not currently supported
+Comments can be included in the file with by preceding them with `#`. Multiline comments are not currently supported
 
 ##Strings
 Strings can be of three types, either fixed length, null terminated, or literal.  A fixed length string will read as many bytes as you specify (either a literal number or an expression that can be evaluated), a null terminated string is read until the byte 0x00 is found, and a literal expects to read the literal string you specify, and will throw an exception if it finds anything else.
