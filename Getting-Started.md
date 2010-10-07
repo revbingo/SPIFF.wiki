@@ -1,52 +1,29 @@
-Spiff needs for you to have two things - a binary file to parse, and a description of the file format. The event dispatching mechanism in Spiff means that you can actually do whatever you want with the data (see TreeBuildingEventListener), but in most cases you'll probably also want some classes that will ultimately represent the contents of the file. 
+Spiff needs for you to have two things - a binary file to parse, and a description of the file format. The event dispatching mechanism in Spiff means that you can actually do whatever you want with the data (see TreeBuildingEventListener), but in most cases you'll probably also want some classes that will ultimately represent the contents of the file.  The assumption throughout this guide is that you are wanting to bind the contents of the file into some class structure.
 
-File formats are described in an .adf file (adf = Arbitrary Data Format).  The formal grammar of the file is described in AdfGrammar.  The .adf extension is a convention rather than a necessity.
+File formats are described in an .adf file (adf = Arbitrary Data Format - the extension is a convention rather than a necessity).  Let's take a look at mapping a relatively simple file format - a 24-bit Bitmap (.bmp) file.  You can read more about the .bmp file format at [[wikipedia|http://en.wikipedia.org/wiki/BMP_file_format]]
 
-##Primitives
-The most basic things you can do are to specify a list of datatypes, in the order in which they occur in the file, followed by a name to give to that field.  The primitive datatypes map directly to Java primitives:
-
-```text
-byte (1 byte)
-short (2 bytes)
-int (4 bytes)
-long (8 bytes)
-double (4 bytes)
-float  (8 bytes)
-```
-
-There are also unsigned equivalents for integers:
+Here's the first 14 bytes of a bmp file
 
 ```text
-ubyte
-ushort
-uint
-ulong
+.setorder LITTLE_ENDIAN
+
+.group(BITMAPFILEHEADER) {
+        # expect to find the string 'BM' at the start
+	string('BM', US-ASCII) bfType
+	int		       bfSize
+	short	               bfReserved1
+	short	               bfReserved2
+	int		       bfOffBits
+}
 ```
 
-Names for the fields will be used to find corresponding fields in bound classes, so identifiers use the java convention (alphanumeric starting with an alpha). For instance, the file header of a bitmap file looks like this:
+The most basic thing you can do is to specify a list of datatypes, in the order in which they occur in the file, followed by a name to give to that field. Names for the fields will be used to find corresponding fields in bound classes, so identifiers use the java convention (alphanumeric starting with an alpha). 
 
-```text
-short    bfType
-int      bfSize
-short    bfReserved1
-short    bfReserved2
-int      bfOffBits
-```
+Strings come in three flavours: fixed length, null terminated, and literals.  In this case, we've used a literal - that is, we expect the string to have a fixed value ("BM" - 0x424D in hex).  We've also explicitly specified that it will be encoded as US-ASCII.  The encoding is an optional parameter, if it wasn't there the string would be decoded using the default encoding for your platform.  The file includes a comment, preceded with a #. Comments can appear on their own line or at the end of a line, but multiline comments are not supported.
 
-##Comments
-Comments can be included in the file with by preceding them with `#`. Multiline comments are not currently supported
+The whole of the header is wrapped in a group instruction.  In an adf file, instructions that control the flow of execution, as opposed to reading data from the file, start with a period (".").  The group instruction is used to partition the data into logical objects.  Usually, but not necessarily, a group will correspond to an object.  In this case, you can imagine that we have a Bitmap class (not explicitly declared in the adf file - we'll get to that), which is composed of a BitmapFileHeader class, and that BitmapFileHeader class has 5 fields, corresponding to the pieces of data defined within it.
 
-##Strings
-Strings can be of three types, either fixed length, null terminated, or literal.  A fixed length string will read as many bytes as you specify (either a literal number or an expression that can be evaluated), a null terminated string is read until the byte 0x00 is found, and a literal expects to read the literal string you specify, and will throw an exception if it finds anything else.
-
-The syntax for these is
-```text
-string  aNullTerminatedString
-string(10)  aFixedLengthString
-string('expected') literalString
-```
-
-Each of these can optionally take a second parameter (or single parameter for null terminated strings) giving an expected encoding for the string. Encodings can currently be one of UTF-8, UTF-16, UTF-16LE or US-ASCII.  See also SettingDefaultOptions
+Note that at the very top of the file, we use a .setorder instruction to specify that bytes in this file format will be [[little endian|http://en.wikipedia.org/wiki/Little_endian]].  The .setorder instruction can be used at any point in the file to switch endianness, but in most (sane) cases, you'll just want to specify it at the top.  If we don't specify it, the default is BIG_ENDIAN.
 
 ##Flow of execution
 Most binary file formats also require some sort of logic.  Spiff allows you to specify conditions and other instructions in amongst the datatypes to control the flow of execution.  Instructions in adf files always start with a period ('.'). Blocks (such as conditionals or loops) are surrounded with curly braces ('{}'). Remember though that the "flow of execution" describes simply the order in which instructions are executed - the byte position of the "pointer" in the file only moves forward, unless you use a .jump or .skip to move it backwards (although why you'd want to parse the same data twice is up to you...)
