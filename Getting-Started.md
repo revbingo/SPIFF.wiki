@@ -25,6 +25,24 @@ The whole of the header is wrapped in a group instruction.  In an adf file, inst
 
 Note that at the very top of the file, we use a .setorder instruction to specify that bytes in this file format will be [[little endian|http://en.wikipedia.org/wiki/Little_endian]].  The .setorder instruction can be used at any point in the file to switch endianness, but in most (sane) cases, you'll just want to specify it at the top.  If we don't specify it, the default is BIG_ENDIAN.
 
+For the Bitmap file, the next 50 bytes are pretty much the same as :
+
+```text
+.group(BITMAPINFOHEADER) {
+	int		biSize
+	int		biWidth
+	int		biHeight 
+	short	        biPlanes
+	short	        biBitCount
+	int		biCompression
+	int		biSizeImage
+	int		biXPelsPerMeter
+	int		biYPelsPerMeter
+	int		biClrUsed
+	int		biClrImportant
+}
+```
+
 ##Flow of execution
 Most binary file formats also require some sort of logic.  Spiff allows you to specify conditions and other instructions in amongst the datatypes to control the flow of execution.  Instructions in adf files always start with a period ('.'). Blocks (such as conditionals or loops) are surrounded with curly braces ('{}'). Remember though that the "flow of execution" describes simply the order in which instructions are executed - the byte position of the "pointer" in the file only moves forward, unless you use a .jump or .skip to move it backwards (although why you'd want to parse the same data twice is up to you...)
 
