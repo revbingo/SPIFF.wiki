@@ -79,3 +79,8 @@ The final part of the file is the pixel data.  We can parse the data for a 24-bi
     .skip (&rgbRed - &rowStart - 1) % 4
 }
 ```
+In a 24-bit bitmap, each pixel is represented by 3 unsigned bytes, one for each colour channel.  Pixels are arranged in a (nearly) obvious manner, with consecutive bytes representing the pixels along one row, followed by the pixel data for the next row and so on.  Rows are actually ordered bottom to top (i.e. the bottom row of pixels comes first in the file), but obviously you still need to parse the file in a sequential manner, and sort out the order in your application.  In the snippet above, we simply use a `repeat` to loop over the rows of pixels, and an inner loop within that to loop over the columns.  Inside that, we parse the pixel data in much the same way as the colour table.
+
+The added gotcha is that each row of the bitmap file must be padded to a 4-byte boundary.  So, if the bitmap is 23 pixels wide, there will be 69 bytes of data, which must then be padded with three extra 00 bytes to a total of 72 bytes, before the next row of data begins.  By preceding field names in expressions with an ampersand ('&'), you can access the position in that file at which the field was last read, instead of its value.  You can also use a `mark` instruction to mark arbitrary points in the file, which can then be referenced in expressions.
+
+To solve the padding problem, we mark the position of the start of the row, and then read the pixel data for the row.  
