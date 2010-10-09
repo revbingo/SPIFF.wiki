@@ -25,7 +25,7 @@ The whole of the header is wrapped in a group instruction.  In an adf file, inst
 
 Note that at the very top of the file, we use a .setorder instruction to specify that bytes in this file format will be [[little endian|http://en.wikipedia.org/wiki/Little_endian]].  The .setorder instruction can be used at any point in the file to switch endianness, but in most (sane) cases, you'll just want to specify it at the top.  If we don't specify it, the default is BIG_ENDIAN.
 
-For the Bitmap file, the next 50 bytes are pretty much the same as :
+For the Bitmap file, the next 40 bytes are pretty much the same as :
 
 ```text
 .group(BITMAPINFOHEADER) {
