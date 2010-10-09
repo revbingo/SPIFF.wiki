@@ -47,15 +47,15 @@ Now things get a little more interesting. In a Bitmap, the Info Header section m
 ```text
 .if(biBitCount != 24) {
     # there will be an RGBQUAD array
-	.set numberOfColours pow(2, biBitCount)
-	.repeat(numberOfColours) {
-	    .group(RGBQUAD) {
-			ubyte	rgbBlue
-			ubyte	rgbGreen
-			ubyte	rgbRed
-			ubyte	rgbReserved
-		}
+    .set numberOfColours pow(2, biBitCount)
+    .repeat(numberOfColours) {
+        .group(RGBQUAD) {
+	    ubyte	rgbBlue
+	    ubyte	rgbGreen
+	    ubyte	rgbRed
+	    ubyte	rgbReserved
 	}
+    }
 }
 ```
 The `if` instruction works exactly as you'd expect it to. The argument is an expression that evaluates to a boolean, using all the usual operators you'd find in Java.  You can access the value of fields already parsed from the file just by using the name of the field. 
