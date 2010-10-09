@@ -64,59 +64,18 @@ If the bitmap is 1, 4 or 8 bit, the colour table will have 2, 16, or 256 colours
 
 A `repeat` instruction, which presumably needs no explanation, is used to loop over the RGBQUAD group the appropriate number of times. Inside the RGBQUAD group are four `ubyte` instructions, which are unsigned bytes.  There are also `ushort` and `uint` instructions.  When binding to classes, unsigned values are cast to the next biggest datatype, so a `ubyte` becomes a short, `ushort` is an int, and `uint` is a long.
 
-##Flow of execution
-Most binary file formats also require some sort of logic.  Spiff allows you to specify conditions and other instructions in amongst the datatypes to control the flow of execution.  Instructions in adf files always start with a period ('.'). Blocks (such as conditionals or loops) are surrounded with curly braces ('{}'). Remember though that the "flow of execution" describes simply the order in which instructions are executed - the byte position of the "pointer" in the file only moves forward, unless you use a .jump or .skip to move it backwards (although why you'd want to parse the same data twice is up to you...)
-
-Conditionals can be achieved with .if and .else . These work just like you'd expect them to:
-
+The final part of the file is the pixel data.  We can parse the data for a 24-bit bitmap like this:
 ```text
-.if(bfType == 1) {
-   short   theDataIfBfTypeIs1
-} .else {
-   int  theDataisBfTypeIsNot1
+.repeat(biHeight) {
+    .mark rowStart
+    .repeat(biWidth) {
+        .group(PIXELDATA) {
+            ubyte rgbBlue
+	    ubyte rgbGreen
+	    ubyte rgbRed
+        }
+    }
+
+    .skip (&rgbRed - &rowStart - 1) % 4
 }
-```
-
-Expressions passed as arguments can reference values from earlier instructions simply by using the identifier, and can also reference the byte position in the file of an earlier instruction by prefixing the name with an ampersand. For more detail on what you can specify in expressions, see ExpressionLanguage
-
-Loops can be done using the .repeat instruction. Repeat takes an argument specifying how many times to repeat:
-
-```text
-.repeat(bitmapWidth*bitmapHeight) {
-     int    pixelData
-}
-```
-
-Many file formats include pieces of data that are reserved for future use, or are simply bits of the file that you don't care about.  You can change position in the file with the .skip and .jump instructions (no .hop though).  The .jump instruction moves to an absolute position:
-
-```text
-int    nextDataPosition
-.jump nextDataPosition  
-```
-
-whereas the .skip instruction moves the "pointer" relative to the current position:
-
-```text
-short   numberOfUnusedBytes
-.skip numberOfUnusedBytes
-```
-
-##Setting Default Options
-There are two instructions that can be specified in the .adf file that determine how subsequent instructions work.  The instructions can appear anywhere in the file, and will change the default option whenever the flow of execution passes through them.
-
-The .setorder instruction determines the endianness of the data. Valid values are LITTLE-ENDIAN and BIG-ENDIAN
-
-```text
-.setorder BIG-ENDIAN
-```
-
-The .setencoding instruction sets a default encoding for the file.  This encoding will be used for all string datatypes, *unless specified otherwise*. Valid values are UTF-8, UTF-16, UTF-16LE and US-ASCII
-
-```text
-.setencoding UTF-16
-string    aStringThatWillBeDecodedUsingUTF-16
-string(US-ASCII)   aStringThatWillBeDecodedUsingUSASCII
-string    anotherStringThatWillBeDecodedUsingUTF-16
-.setencoding UTF-8
-string   thisStringWillNowBeDecodedUsingUTF-8
 ```
