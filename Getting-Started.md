@@ -7,7 +7,7 @@ Here's the first 14 bytes of a bmp file
 ```text
 .setorder LITTLE_ENDIAN
 
-.group(BITMAPFILEHEADER) {
+.group(bitmapFileHeader) {
         # expect to find the string 'BM' at the start
 	string('BM', US-ASCII) bfType
 	int		       bfSize
@@ -28,7 +28,7 @@ Note that at the very top of the file, we use a `setorder` instruction to specif
 For the Bitmap file, the next 40 bytes are pretty much the same as the file header section:
 
 ```text
-.group(BITMAPINFOHEADER) {
+.group(bitmapInfoHeader) {
 	int		biSize
 	int		biWidth
 	int		biHeight 
@@ -46,10 +46,9 @@ Now things get a little more interesting. In a Bitmap, the Info Header section m
 
 ```text
 .if(biBitCount != 24) {
-    # there will be an RGBQUAD array
     .set numberOfColours pow(2, biBitCount)
     .repeat(numberOfColours) {
-        .group(RGBQUAD) {
+        .group(rgbQuad) {
 	    ubyte	rgbBlue
 	    ubyte	rgbGreen
 	    ubyte	rgbRed
@@ -62,14 +61,14 @@ The `if` instruction works exactly as you'd expect it to. The argument is an exp
 
 If the bitmap is 1, 4 or 8 bit, the colour table will have 2, 16, or 256 colours accordingly.  You can set arbitrary variables using the `set` instruction, followed by the name of the variable, and an expression to be evaluated.  You can use functions from the java.lang.Math class in your expressions - in this case, we calculate the number of colours as 2 to the power of the number of bits (i.e. 2^8 == 256)
 
-A `repeat` instruction, which presumably needs no explanation, is used to loop over the RGBQUAD group the appropriate number of times. Inside the RGBQUAD group are four `ubyte` instructions, which are unsigned bytes.  There are also `ushort` and `uint` instructions.  When binding to classes, unsigned values are cast to the next biggest datatype, so a `ubyte` becomes a short, `ushort` is an int, and `uint` is a long.
+A `repeat` instruction, which presumably needs no explanation, is used to loop over the rgbQuad group the appropriate number of times. Inside the rgbQuad group are four `ubyte` instructions, which are unsigned bytes.  There are also `ushort` and `uint` instructions.  When binding to classes, unsigned values are cast to the next biggest datatype, so a `ubyte` becomes a short, `ushort` is an int, and `uint` is a long.
 
 The final part of the file is the pixel data.  We can parse the data for a 24-bit bitmap like this:
 ```text
 .repeat(biHeight) {
     .mark rowStart
     .repeat(biWidth) {
-        .group(PIXELDATA) {
+        .group(pixelData) {
             ubyte rgbBlue
 	    ubyte rgbGreen
 	    ubyte rgbRed
@@ -86,3 +85,45 @@ The added gotcha is that each row of the bitmap file must be padded to a 4-byte 
 To solve the padding problem, we mark the position of the start of the row, read the pixel data for the row, and mark the end of the row.  That means that we can calculate the size of the row, modulo 4, and subtract that from 4 to find out how many bytes we need to skip (note that `rowEnd` and `&rowEnd` would return the same value).  Luckily, Spiff has a `skip` instruction, which skips a number of bytes relative to the current position.  
 
 Put all this together, and you have an adf file which describes how to parse a 24-bit bitmap file.  Let's do something with it.
+
+#Class binding
+Spiff uses an event dispatching mechanism to allow you to plug in listeners that can be notified when data is read from the file.  You could write your own listeners, but Spiff comes with a ClassBindingEventListener, which allows you to bind data from the file into classes.
+
+For this example, we'll have a Bitmap class which will hold the data.
+```text
+public class Bitmap {
+
+	private BitmapFileHeader bitmapFileHeader;
+	
+	private BitmapInfoHeader bitmapInfoHeader;
+
+        @BindingCollection(value="pixelData", type=PixelData.class)
+	private List<PixelData> thePixels;
+}
+```
+The bitmapFileHeader and bitmapInfoHeader fields match the names we declared in the first two `group` instructions.  Spiff will automatically bind those groups to the corresponding objects, and assume that the data within those groups will bind to data within those objects.
+```text
+public class BitmapFileHeader {
+        @Binding("bfType")
+	private String bmMagicString;
+	private int bfSize;
+	private short bfReserved1;
+	private short bfReserved2;
+	private int bfOffBits;
+}
+```
+Note that even private fields can be bound.  In the BitmapFileHeader, we have a field that has a different name to it's corresponding declaration in the adf file.  That's no problem, we can use a @Binding annotation to tell Spiff that this field in the class should be bound to the bfType field in the adf.
+
+For the pixel data, we can bind multiple instances of a field to a collection.  The @BindingCollection annotation lets Spiff know that it needs to add an instance to the list every time it encounters the corresponding `group` instruction.  
+
+That's really all you need.  Then it's just a case of wiring it all together:
+
+```text
+public static void main(String[] args) {
+    ClassBindingEventListener<Bitmap> eventListener = new ClassBindingEventListener<Bitmap>(Bitmap.class);
+    BinaryParser parser = new BinaryParser(eventListener);
+    parser.parse(new File("bitmap.adf"), new File("myBitmap.bmp"));
+    Bitmap theBitmap = eventListener.getResult();
+}
+```
+All we do is to create a ClassBindingEventListener with the appropriate class, and construct a BinaryParser instance with that event listener.  The parse() method takes two parameters, the adf file describing the format, and the file to parse.  Once that's done, you can ask the ClassBindingEventListener to give you the result, and you should have a Bitmap, with all the relevant data populated.  Could it be simpler?
