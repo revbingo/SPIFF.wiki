@@ -58,9 +58,11 @@ Now things get a little more interesting. In a Bitmap, the Info Header section m
     }
 }
 ```
-The `if` instruction works exactly as you'd expect it to. The argument is an expression that evaluates to a boolean, using all the usual operators you'd find in Java.  You can access the value of fields already parsed from the file just by using the name of the field. 
+The `if` instruction works exactly as you'd expect it to. The argument is an expression that evaluates to a boolean, using all the usual operators you'd find in Java.  You can access the value of fields already parsed from the file just by using the name of the field.  Note that names are not scoped or namespaced, so you should avoid duplicating names.  Where a field is inside a loop, only the last executed value is kept.
 
 If the bitmap is 1, 4 or 8 bit, the colour table will have 2, 16, or 256 colours accordingly.  You can set arbitrary variables using the `set` instruction, followed by the name of the variable, and an expression to be evaluated.  You can use functions from the java.lang.Math class in your expressions - in this case, we calculate the number of colours as 2 to the power of the number of bits (i.e. 2^8 == 256)
+
+A `repeat` instruction, which presumably needs no explanation, is used to loop over the RGBQUAD group the appropriate number of times. Inside the RGBQUAD group are four `ubyte` instructions, which are unsigned bytes.  There are also `ushort` and `uint` instructions.  When binding to classes, unsigned values are cast to the next biggest datatype, so a `ubyte` becomes a short, `ushort` is an int, and `uint` is a long.
 
 ##Flow of execution
 Most binary file formats also require some sort of logic.  Spiff allows you to specify conditions and other instructions in amongst the datatypes to control the flow of execution.  Instructions in adf files always start with a period ('.'). Blocks (such as conditionals or loops) are surrounded with curly braces ('{}'). Remember though that the "flow of execution" describes simply the order in which instructions are executed - the byte position of the "pointer" in the file only moves forward, unless you use a .jump or .skip to move it backwards (although why you'd want to parse the same data twice is up to you...)
