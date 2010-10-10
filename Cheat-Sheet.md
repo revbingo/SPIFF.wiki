@@ -23,5 +23,5 @@
 <table>
 <tr><td><b>Option</b></td><td><b>Description</b></td><td><b>Possible values</b></td></tr>
 <tr><td>.setorder</td><td>Sets the endianness of the file</td><td>LITTLE_ENDIAN<br/>BIG_ENDIAN</td></tr>
-<tr><td>.setencoding</td><td>Sets the default encoding to be used for decoding strings</td><td>US-ASCII, UTF-8, UTF-16, UTF-16LE</td></tr>
+<tr><td>.setencoding</td><td>Sets the default encoding to be used for decoding strings</td><td>US-ASCII<br/>UTF-8<br/>UTF-16<br/>UTF-16LE</td></tr>
 </table>
