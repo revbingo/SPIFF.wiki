@@ -1,9 +1,13 @@
 ## Datatypes
 
 <table>
-<tr><td>Type</td><td>Description</td></tr>
-<tr><td>byte</td><td>Reads a single byte from the input file as a signed byte integer</td></tr>
-<tr><td>short</td><td>Reads two bytes from the input file as a signed short integer</td></tr>
-<tr><td>int</td><td>Reads four bytes from the input file as a signed integer</td></tr>
-<tr><td>long</td><td>Reads eight bytes from the input file as a signed long integer</td></tr>
+<tr><td><b>Type</b></td><td><b>Description</b></td><td>Java type</td></tr>
+<tr><td>byte</td><td>Reads a single byte</td><td>byte</td></tr>
+<tr><td>short</td><td>Reads two bytes</td><td>short</td></tr>
+<tr><td>int</td><td>Reads four bytes</td><td>int</td></tr>
+<tr><td>long</td><td>Reads eight bytes</td><td>long</td></tr>
+<tr><td>ubyte</td><td>Reads a single byte and treats as an unsigned value</td><td>short</td></tr>
+<tr><td>ushort</td><td>Reads two bytes and treats as an unsigned value</td><td>int</td></tr>
+<tr><td>uint</td><td>Reads four bytes and treats as an unsigned value</td><td>long</td></tr>
+<tr><td>bits(*x*)<td>Reads *x* bits from the file, and then jumps to the start of the next byte</td><td>boolean[]</td></tr>
 </table>
