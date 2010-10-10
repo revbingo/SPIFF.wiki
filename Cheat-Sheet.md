@@ -1,6 +1,6 @@
 ## Datatypes
 
-Execution of any datatype instruction calls the notifyData() method on EventListeners.
+Execution of any datatype instruction calls the notifyData() method on EventListeners.  All datatype instructions must be followed by a variable name for this piece of data.
 
 <table>
 <tr><td><b>Type</b></td><td><b>Description</b></td><td><b>Java type</b></td></tr>
