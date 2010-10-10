@@ -17,3 +17,11 @@
 <tr><td>string("<i>str</i>")</td><td>Reads sufficient bytes from the file to match the specified string using the default encoding.  An exception is thrown if the expected string is not matched</td><td>String</td></tr>
 <tr><td>string("<i>str</i>",<i>ENCODING</i>)</td><td>Reads sufficient bytes from the file to match the specified string using the specified encoding. An exception is thrown if the expected string is not matched</td><td>String</td></tr>
 </table>
+
+## Options
+
+<table>
+<tr><td><b>Option</b></td><td><b>Description</b></td><td><b>Possible values</b></td></tr>
+<tr><td>.setorder</td><td>Sets the endianness of the file</td><td>LITTLE_ENDIAN, BIG_ENDIAN</td></tr>
+<tr><td>.setencoding</td><td>Sets the default encoding to be used for decoding strings</td><td>US-ASCII, UTF-8, UTF-16, UTF-16LE</td></tr>
+</table>
