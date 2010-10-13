@@ -12,7 +12,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <tr><td>ushort</td><td>Reads two bytes and treats as an unsigned value</td><td>int</td></tr>
 <tr><td>uint</td><td>Reads four bytes and treats as an unsigned value</td><td>long</td></tr>
 <tr><td>bits(<i>n</i>)<td>Reads <i>n</i> bits from the file. If <i>n</i> is not a multiple of 8, moves to start of the next byte</td><td>boolean[<i>n</i>]</td></tr>
-<tr><td>string</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the default encoding</td><td>String</td></tr>
+<tr><td>string</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the default encoding. Strings are always trimmed to remove excess whitespace</td><td>String</td></tr>
 <tr><td>string(<i>ENCODING</i>)</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the specified encoding</td><td>String</td></tr>
 <tr><td>string(<i>n</i>)</td><td>Reads <i>n</i> bytes from the file and creates a string using the default encoding</td><td>String</td></tr>
 <tr><td>string(<i>n</i>,<i>ENCODING</i>)</td><td>Reads <i>n</i> bytes from the file and creates a string using the specified encoding</td><td>String</td></tr>
