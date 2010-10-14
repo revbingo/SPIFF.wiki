@@ -7,7 +7,9 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <tr><td>byte</td><td>Reads a single byte</td><td>byte</td></tr>
 <tr><td>short</td><td>Reads two bytes</td><td>short</td></tr>
 <tr><td>int</td><td>Reads four bytes</td><td>int</td></tr>
+<tr><td>float</td><td>Reads four bytes as a floating point number</td><td>float</td></tr>
 <tr><td>long</td><td>Reads eight bytes</td><td>long</td></tr>
+<tr><td>double</td><td>Reads eight bytes as a floating point number</td><td>double</td></tr>
 <tr><td>ubyte</td><td>Reads a single byte and treats as an unsigned value</td><td>short</td></tr>
 <tr><td>ushort</td><td>Reads two bytes and treats as an unsigned value</td><td>int</td></tr>
 <tr><td>uint</td><td>Reads four bytes and treats as an unsigned value</td><td>long</td></tr>
