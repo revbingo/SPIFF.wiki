@@ -15,7 +15,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <tr><td>uint</td><td>Reads four bytes and treats as an unsigned value</td><td>long</td></tr>
 <tr><td>bits(<i>n</i>)<td>Reads <i>n</i> bits from the file. If <i>n</i> is not a multiple of 8, moves to start of the next byte</td><td>boolean[<i>n</i>]</td></tr>
 <tr><td>bytes(<i>n</i>)<td>Reads <i>n</i> bytes from the file. This is useful to pass raw bytes to a receiver without any other conversion</td><td>byte[<i>n</i>]</td></tr>
-<tr><td>string</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the default encoding. Strings are always trimmed to remove excess whitespace</td><td>String</td></tr>
+<tr><td>string</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the default encoding (as given by Charset.defaultCharset()). Strings are always trimmed to remove excess whitespace</td><td>String</td></tr>
 <tr><td>string(<i>ENCODING</i>)</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the specified encoding</td><td>String</td></tr>
 <tr><td>string(<i>n</i>)</td><td>Reads <i>n</i> bytes from the file and creates a string using the default encoding</td><td>String</td></tr>
 <tr><td>string(<i>n</i>,<i>ENCODING</i>)</td><td>Reads <i>n</i> bytes from the file and creates a string using the specified encoding</td><td>String</td></tr>
@@ -44,7 +44,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <table>
 <tr><td><b>Option</b></td><td><b>Description</b></td><td><b>Possible values</b></td></tr>
 <tr><td>.setorder</td><td>Sets the endianness of the file</td><td>LITTLE_ENDIAN<br/>BIG_ENDIAN</td></tr>
-<tr><td>.setencoding</td><td>Sets the default encoding to be used for decoding strings</td><td>US-ASCII<br/>UTF-8<br/>UTF-16<br/>UTF-16LE</td></tr>
+<tr><td>.setencoding</td><td>Sets the default encoding to be used for decoding strings</td><td>US-ASCII<br/>UTF-8<br/>UTF-16BE<br/>UTF-16LE</td></tr>
 </table>
 
 ## ClassBindingEventListener
