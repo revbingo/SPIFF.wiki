@@ -1,6 +1,6 @@
 ## Datatypes
 
-Execution of any datatype instruction calls the notifyData() method on EventListeners.  All datatype instructions must be followed by a variable name for this piece of data.
+Execution of any datatype instruction calls the notifyData() method on EventListeners.  All datatype instructions must be followed by a variable name for this piece of data.  Custom datatypes can be defined using the .datatype instruction.
 
 <table>
 <tr><td><b>Type</b></td><td><b>Description</b></td><td><b>Java type</b></td></tr>
@@ -37,6 +37,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <tr><td>.define(<i>blockName</i>) { <i>block...</i> }</td><td>Defines, but does not execute, a block of instructions with the name <i>blockName</i></td></tr>
 <tr><td>.include <i>blockName</i></td><td>Executes the block defined by <i>blockName</i> at this point in the file</td></tr>
 <tr><td>.group(<i>groupName</i>)</td><td>Logically partitions data into a group.  Calls the notifyGroup() method on EventListeners</td></tr>
+<tr><td>.datatype <i>typeName</i> <i>typeClass</i></td><td>Defines a new datatype <i>typeName</i> that is implemented by the specified fully qualified class name.  The class must be a subclass of com.revbingo.spiff.instructions.Datatype</td></tr>
 </table>
 
 ## Options
