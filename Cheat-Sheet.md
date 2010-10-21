@@ -37,7 +37,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <tr><td>.define(<i>blockName</i>) { <i>block...</i> }</td><td>Defines, but does not execute, a block of instructions with the name <i>blockName</i></td></tr>
 <tr><td>.include <i>blockName</i></td><td>Executes the block defined by <i>blockName</i> at this point in the file</td></tr>
 <tr><td>.group(<i>groupName</i>)</td><td>Logically partitions data into a group.  Calls the notifyGroup() method on EventListeners</td></tr>
-<tr><td>.datatype <i>typeName</i> <i>typeClass</i></td><td>Defines a new datatype <i>typeName</i> that is implemented by the specified fully qualified class name.  The class must be a subclass of com.revbingo.spiff.instructions.Datatype</td></tr>
+<tr><td>.datatype <i>typeName</i> <i>typeClass</i></td><td>Defines a new datatype <i>typeName</i> that is implemented by the specified fully qualified class name.  The class must be a subclass of com.revbingo.spiff.instructions.Datatype.  If .datatype instructions are used, they must be the first instructions in the adf file.</td></tr>
 </table>
 
 ## Options
