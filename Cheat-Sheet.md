@@ -4,7 +4,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 
 <table>
 <tr><td><b>Type</b></td><td><b>Description</b></td><td><b>Java type</b></td></tr>
-<tr><td>byte</td><td>Reads a single byte</td><td>byte</td></tr>
+<tr><td>byte[(<i>expected</i>)]</td><td>Reads a single byte. Optionally, specifying an <i>expected</i> expression will cause the parser to error if the value read does not match the expected value</td><td>byte</td></tr>
 <tr><td>short</td><td>Reads two bytes</td><td>short</td></tr>
 <tr><td>int</td><td>Reads four bytes</td><td>int</td></tr>
 <tr><td>float</td><td>Reads four bytes as a floating point number</td><td>float</td></tr>
