@@ -4,7 +4,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 
 <table>
 <tr><td><b>Type</b></td><td><b>Description</b></td><td><b>Java type</b></td></tr>
-<tr><td>byte[(<i>expected</i>)]</td><td>Reads a single byte. Optionally, specifying an <i>expected</i> expression will cause the parser to error if the value read does not match the expected value</td><td>byte</td></tr>
+<tr><td>byte</td><td>Reads a single byte.</td><td>byte</td></tr>
 <tr><td>short</td><td>Reads two bytes</td><td>short</td></tr>
 <tr><td>int</td><td>Reads four bytes</td><td>int</td></tr>
 <tr><td>float</td><td>Reads four bytes as a floating point number</td><td>float</td></tr>
@@ -13,6 +13,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <tr><td>ubyte</td><td>Reads a single byte and treats as an unsigned value</td><td>short</td></tr>
 <tr><td>ushort</td><td>Reads two bytes and treats as an unsigned value</td><td>int</td></tr>
 <tr><td>uint</td><td>Reads four bytes and treats as an unsigned value</td><td>long</td></tr>
+<tr><td>byte(<i>expression</i>)</td><td>Reads a single byte and errors if it does not match the value evaluated by <i>expression</i>.  This can also be used for short,int,long,float,double,ubyte,ushort and uint types</td></tr>
 <tr><td>bits(<i>n</i>)<td>Reads <i>n</i> bits from the file. If <i>n</i> is not a multiple of 8, moves to start of the next byte</td><td>boolean[<i>n</i>]</td></tr>
 <tr><td>bytes(<i>n</i>)<td>Reads <i>n</i> bytes from the file. This is useful to pass raw bytes to a receiver without any other conversion</td><td>byte[<i>n</i>]</td></tr>
 <tr><td>string</td><td>Reads bytes from the file until a null byte (0x00) and creates a string using the default encoding (as given by <code>Charset.defaultCharset()</code>). Strings are always trimmed to remove excess whitespace</td><td>String</td></tr>
