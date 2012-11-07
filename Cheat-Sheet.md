@@ -5,7 +5,7 @@ Execution of any datatype instruction calls the notifyData() method on EventList
 <table>
 <tr><td><b>Type</b></td><td><b>Description</b></td><td><b>Java type</b></td></tr>
 <tr><td>byte</td><td>Reads a single byte.</td><td>byte</td></tr>
-<tr><td>byte(<i>expression</i>)</td><td>Reads a single byte and errors if it does not match the value evaluated by <i>expression</i>.  This can also be used for short,int,long,float,double,ubyte,ushort and uint types. <i>expression</i> is any valid numeric expression e.g. short(0xCAFE), int(9000000), byte(numOfCols - 3)</td><td>byte</td></tr>
+<tr><td>byte(<i>expression</i>)</td><td>Reads a single byte and errors if it does not match the value evaluated by <i>expression</i>.  This can also be used for short, int, long, ubyte, ushort and uint types. <i>expression</i> is any valid numeric expression e.g. short(0xCAFE), int(9000000), byte(numOfCols - 3)</td><td>byte</td></tr>
 <tr><td>short</td><td>Reads two bytes</td><td>short</td></tr>
 <tr><td>int</td><td>Reads four bytes</td><td>int</td></tr>
 <tr><td>float</td><td>Reads four bytes as a floating point number</td><td>float</td></tr>
