@@ -46,13 +46,13 @@ So let's implement our code:
 	}
 ```
 
-In order to use this, we need to declare it in the ADF file that we use it in.  That's simple enough
+In order to use this, we need to declare it in the ADF file that we use it in.  That's simple enough:
 
 ```text
 .datatype reversedString com.acme.datatypes.ReversedStringDataType
 ```
 
-and then we can just use it
+and then we can just use it:
 
 ```text
 byte  someByte
