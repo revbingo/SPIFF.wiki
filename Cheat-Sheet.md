@@ -62,5 +62,5 @@ Listener options:
 
 <table>
 <tr><td>listener.isStrict(<i>boolean</i>)</td><td>If true, the parser will throw an exception if a suitable binding cannot be found for a field.  If false, the parser will ignore unbound fields</td></tr>
-<tr><td>listener.setSkipUnboundGroups(<i>boolean</i></td><td>If true, the listener will ignore any data within groups that do not have a matching binding.  If false, the listener will continue to try and bind data to the current context, even if the containing group could not be bound</td></tr>
+<tr><td>listener.setSkipUnboundGroups(<i>boolean</i>)</td><td>If true, the listener will ignore any data within groups that do not have a matching binding.  If false, the listener will continue to try and bind data to the current context, even if the containing group could not be bound</td></tr>
 </table>
