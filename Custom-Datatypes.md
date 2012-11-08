@@ -60,4 +60,4 @@ int   aNumber
 reversedString  spiffcanreverse
 ```
 
-* If you're dealing with strings, then you'll need to worry about encodings
+* If you're dealing with strings, then you ought to worry about encodings, but currently SPIFF cannot inform your class about encodings declared in the ADF file
