@@ -33,7 +33,7 @@ public class ReversedStringDataType extends Datatype {
 
 The ``evaluate`` method is passed a ``java.nio.ByteBuffer`` containing the contents of the file, and an ``Evaluator`` object. The ``Evaluator`` object allows you to evaluate expressions in context (e.g. evaluator.evaluateInt("numOfBytes - 3")). The ByteBuffer read position will be in the right place corresponding with where you declare the datatype in your ADF file, so you can just go ahead and call ``buffer.get()`` to read the next set of bytes from the file.  Note that you have the power here to do some disruptive things to the buffer that may affect subsequent instructions (e.g. buffer.position() or buffer.clear()), so play nicely.  The Object you return from this method is what will get passed to any EventListeners registered.
 
-So let's (naively!) implement our code:
+So let's (naively*) implement our code:
 
 ```java
 	public Object evaluate(ByteBuffer buffer, Evaluator evaluator) throws ExecutionException {
@@ -59,3 +59,5 @@ byte  someByte
 int   aNumber
 reversedString  spiffcanreverse
 ```
+
+* If you're dealing with strings, then you'll need to worry about encodings
